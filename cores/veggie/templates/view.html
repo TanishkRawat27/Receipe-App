@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title></title>
+        <meta name="description" content="">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="">
+    </head>
+    <body>
+    <br>
+    <div class='container p-3 text-indigo-emphasis bg-primary-subtle border border-primary-subtle rounded-3'>
+
+    <div class='mt-5'>
+    <div class='mx-auto col-60'>
+    <form>
+    <label for="exampleInputEmail1"  class="form-label">Search Receipe</label>
+    <input name="search" type='text' class="form-control">
+        <table class="table table-dark table-hover">
+        </div>
+        <button type='submit' class=btn btn-primary>Search</button>
+        </form>
+        <br> 
+        <br>
+  <thead>
+    <tr>
+      <th scope="col">S.No</th>
+      <th scope="col">Receipe Name</th>
+      <th scope="col">Receipe Description</th>
+      <th scope="col">receipe Image</th>
+      <th scope="col">Delete</th>
+      <th scope="col">Update</th>
+
+    </tr>
+  </thead>
+  <tbody>
+  {% for i in receipe %}
+    <tr>
+      <th scope="row">{{forloop.counter}}</th>
+      <td>{{i.receipe_name}}</td>
+      <td>{{i.receipe_description}}</td>
+      <td>
+      <img src="/media/{{i.receipe_image}}" style= height:100px>
+      </td>
+      <td>
+      <a href="{% url 'delete' i.id  %}" class="btn btn-primary">Delete</a>
+      </td>
+      <td>
+      <a href="{% url 'update' i.id  %}" class="btn btn-primary">Update</a>
+      </td>
+    </tr>
+    {%endfor%}
+    
+  </div>
+  </tbody>
+</table>        
+        <script src="" async defer></script>
+    </body>
+</html>

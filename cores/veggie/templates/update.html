@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title></title>
+        <meta name="description" content="">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+       
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="">
+    </head>
+    <body>
+    <div class = 'container'>
+<form method = 'post' enctype='multipart/form-data'>
+{%csrf_token%}
+  <div class="mb-3">
+    <label for="exampleInputEmail1"  class="form-label">Receipe Name</label>
+    <input required type="text" value = "{{cont.receipe_name}}" class="form-control"  name='receipe_name' id="exampleInputEmail1" aria-describedby="emailHelp">
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">{{cont.receipe_description}}</label>
+    <textarea id="exampleInputPassword1" name = 'receipe_description' ></textarea>
+  </div>  
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Receipe Image</label>
+    <input type="file" class="form-control" value = '{{cont.receipe_image}}' name = 'receipe_image' id="exampleInputPassword1"\>
+  </div>
+
+  <button type="view" class="btn btn-primary">Update</button>
+</form> 
+</div>   
+<hr>
+<br>
+<br>
+
+        <script src="" async defer></script>
+    </body>
+</html>
